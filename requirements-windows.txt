@@ -1,0 +1,12 @@
+# Extra packages for SAM 3 on Windows (install inside .venv only).
+# Core: pip install -e .
+# PyTorch: pip install torch==2.10.0 torchvision --index-url https://download.pytorch.org/whl/cu128
+
+python-dotenv
+einops
+triton-windows<3.7
+pycocotools
+psutil
+
+# Optional — only if FP16 OOM on 4GB GPU:
+# torchao

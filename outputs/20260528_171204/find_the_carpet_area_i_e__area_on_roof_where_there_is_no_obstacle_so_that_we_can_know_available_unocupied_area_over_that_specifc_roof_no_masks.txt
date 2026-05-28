@@ -1,0 +1,1 @@
+No masks for prompt='find the carpet area i.e. area on roof where there is no obstacle so that we can know available unocupied area over that specifc roof'

@@ -1,0 +1,1 @@
+No masks for prompt='area on roof where there is no obstacle'

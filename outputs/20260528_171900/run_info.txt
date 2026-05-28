@@ -1,0 +1,4 @@
+folder=20260528_171900
+prompt='find the solar panel on the roof'
+image=E:\Programs\App\sam_3_1\inputs\solar_panel.jpg
+masks=8

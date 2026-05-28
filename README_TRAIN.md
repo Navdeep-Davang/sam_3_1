@@ -1,18 +1,40 @@
 # Training
 
-This repository supports finetuning SAM3 models on custom datasets in multi-node setup or local execution. The training script is located at `sam3/train.py` and uses Hydra configuration management to handle complex training setups.
+This repository supports finetuning SAM3 models on custom datasets in multi-node setup or local execution.
 
+> **LoRA on 16 GB GPUs:** For parameter-efficient fine-tuning (~1% trainable params, ~10–50 MB checkpoints), use the community repo **[Sompote/SAM3_LoRA](https://github.com/Sompote/SAM3_LoRA)** — not the scripts below. See **[`README-LORA-TRAIN.md`](README-LORA-TRAIN.md)** for dataset format (COCO), RunPod + Cursor workflow, and billing. This file documents **Meta’s full fine-tune** path (`sam3/train/train.py`), which needs substantially more VRAM (~18 GB+).
+
+## Paths at a glance
+
+Run all commands below from the **repository root** (the folder that contains `sam3/` and `pyproject.toml`).
+
+| What | Path |
+|------|------|
+| **Training / eval entry script** | `sam3/train/train.py` |
+| Example configs | `sam3/train/configs/` |
+| Install training extras | `pip install -e ".[train]"` from repo root |
+
+There is **no** `sam3/train.py` at the repo root — the script lives under the `sam3/train/` package.
+
+**Invoke training** (either form, from repo root):
+
+```bash
+python sam3/train/train.py -c configs/<your_config>.yaml --use-cluster 0 --num-gpus 1
+# or
+python -m sam3.train.train -c configs/<your_config>.yaml --use-cluster 0 --num-gpus 1
+```
+
+Config paths passed to `-c` are relative to `sam3/train/` (e.g. `configs/roboflow_v100/roboflow_v100_full_ft_100_images.yaml`).
+
+The script uses [Hydra](https://hydra.cc/) for configuration management.
 
 ## Installation
 
 ```bash
-cd sam3
 pip install -e ".[train]"
 ```
 
 ### Training Script Usage
-
-The main training script is located at `sam3/train.py`. It uses Hydra configuration management to handle complex training setups.
 
 #### Basic Usage
 
@@ -181,7 +203,7 @@ Change `odinw_train.train_file` to `fewshot_train_shot10_seed30` and `fewshot_tr
 
 
 ### Eval Script Usage
-With a similar setup as the training config, the training script `sam3/train.py` can also be used for evaluation, too, when setting `trainer.mode = val` in the job config. Run the following job will give the results on the zero-shot results on RF100-VL and ODinW13 datasets.
+With a similar setup as the training config, the same entry script (`sam3/train/train.py`) can also be used for evaluation when setting `trainer.mode = val` in the job config. Run the following job will give the results on the zero-shot results on RF100-VL and ODinW13 datasets.
 ```bash
 # Example: Evaluate on Roboflow dataset
 python sam3/train/train.py -c configs/roboflow_v100/roboflow_v100_eval.yaml

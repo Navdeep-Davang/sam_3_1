@@ -1,0 +1,4 @@
+folder=20260528_171204
+prompt='find the carpet area i.e. area on roof where there is no obstacle so that we can know available unocupied area over that specifc roof'
+image=E:\Programs\App\sam_3_1\inputs\solar_panel.jpg
+masks=0

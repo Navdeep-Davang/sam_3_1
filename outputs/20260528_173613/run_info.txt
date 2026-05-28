@@ -1,0 +1,4 @@
+folder=20260528_173613
+prompt='area on roof where there is no obstacle'
+image=E:\Programs\App\sam_3_1\inputs\solar_panel.jpg
+masks=0
